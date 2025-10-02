@@ -1,0 +1,17 @@
+﻿@using EntityLayer.Concrate
+@model List<Odalar>
+
+@foreach (var item in Model)
+{
+	<form action="/OtelSayfa/RezervasyonSonucc" method="post" class="bg-white p-md-5 p-4 mb-5 border">
+		<input type="hidden" name="id" value="@item.OdaId" />
+		<input type="hidden" name="giristarihi" value="@ViewBag.giristarihi" />
+		<input type="hidden" name="cıkıstarihi" value="@ViewBag.cıkıstarihi" />
+		<div>@item.Numara</div>
+		<div>@ViewBag.giristarihi</div>
+		<div>@ViewBag.cıkıstarihi</div>
+		<input type="submit" value="Rezervasyon Yap" />
+	</form>
+}
+@{
+}

@@ -1,0 +1,17 @@
+﻿@using EntityLayer.Concrate
+@model List<Rezervasyonviewmodel>
+
+
+@foreach (var item in Model)
+{
+	<div>@item.giris</div>
+	<div>@item.cıkıs</div>
+	<div>@item.username,@item.tc</div>
+	<div>@item.odatipi</div>
+	<div>@item.aktif</div>
+	<a href="/Yonetici/yoneticiRezervasyonsil?id=@item.rezervasyonid">Rezervasyon Sil</a>
+	<a href="/Yonetici/yoneticiRezervasyonGuncelleme?id=@item.rezervasyonid">Rezervasyon Güncelleme</a>
+}
+@{
+
+}

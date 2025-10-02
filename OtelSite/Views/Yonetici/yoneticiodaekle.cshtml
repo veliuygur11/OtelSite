@@ -1,0 +1,10 @@
+﻿@using EntityLayer.Concrate
+@model Odalar
+@using (Html.BeginForm("yoneticiodaguncelle", "Yonetici", FormMethod.Post))
+{
+	@Html.DropDownListFor(m => m.Odatipid, (IEnumerable<SelectListItem>)ViewBag.getodatipi, "-- Oda tipi Seçin --", new { @class = "form-select" })
+	@Html.TextBoxFor(m => m.Numara)
+	<input type="submit" value="ekle" />
+}
+@{
+}

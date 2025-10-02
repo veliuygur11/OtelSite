@@ -1,0 +1,54 @@
+﻿@using EntityLayer.Concrate
+@model List<Rezervasyonviewmodel>
+
+<style>
+	.rezervasyon-kart {
+		background-color: #f8f9fa;
+		border: 1px solid #ddd;
+		border-radius: 10px;
+		padding: 20px;
+		margin-bottom: 15px;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+		transition: transform 0.2s ease, box-shadow 0.3s ease;
+	}
+
+		.rezervasyon-kart:hover {
+			transform: scale(1.02);
+			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+		}
+
+		.rezervasyon-kart div {
+			margin-bottom: 5px;
+			font-size: 16px;
+		}
+
+		.rezervasyon-kart .odeme-btn {
+			display: inline-block;
+			margin-top: 10px;
+			padding: 10px 15px;
+			background-color: #007bff;
+			color: white;
+			text-decoration: none;
+			border-radius: 5px;
+			transition: background-color 0.3s ease;
+			font-weight: bold;
+		}
+
+			.rezervasyon-kart .odeme-btn:hover {
+				background-color: #0056b3;
+			}
+</style>
+
+@foreach (var item in Model)
+{
+	if (item.aktif==1)
+	{
+		<div class="rezervasyon-kart">
+			<div><strong>Giriş:</strong> @item.giris.ToShortDateString()</div>
+			<div><strong>Çıkış:</strong> @item.cıkıs.ToShortDateString()</div>
+			<div><strong>Kullanıcı:</strong> @item.username, @item.tc</div>
+			<div><strong>Oda Tipi:</strong> @item.odatipi</div>
+			<a href="/Rezervasyon/odemeekranı?id=@item.rezervasyonid" class="odeme-btn">💳 Ödemeye Git</a>
+		</div>
+	}
+}

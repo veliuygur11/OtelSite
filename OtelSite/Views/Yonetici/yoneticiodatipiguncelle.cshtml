@@ -1,0 +1,10 @@
+﻿@using EntityLayer.Concrate
+@model Odatipi
+@using (Html.BeginForm("yoneticiodatipiguncelle", "Yonetici", FormMethod.Post))
+{
+	@Html.HiddenFor(m=>m.OdatipiId)
+	@Html.TextBoxFor(m => m.Name)
+	<input type="submit" value="ekle" />
+}
+@{
+}

@@ -1,0 +1,43 @@
+﻿@using EntityLayer.Concrate
+@model List<OdaViewModel>
+
+@foreach (var item in Model)
+{
+	if (item.uygunluk == 1)
+	{
+		<div>Boş</div>
+		<div>@item.Numara</div>
+		<div>@item.OdaTipiAdi</div>
+		if (@item.OdaTipiAdi == "Single Room")
+		{
+			<div>4000TL</div>
+		}
+		else if (@item.OdaTipiAdi == "Double Room")
+		{
+			<div>8000TL</div>
+		}
+		else if (@item.OdaTipiAdi == "Twin Room")
+		{
+			<div>16000TL</div>
+		}
+		else if (@item.OdaTipiAdi == "Family Room")
+		{
+			<div>32000TL</div>
+		}
+		else if (@item.OdaTipiAdi == "VIP SUITE ")
+		{
+			<div>128000TL</div>
+		}
+		<a href="/Yonetici/yoneticiodasil?id=@item.OdaId">Odayı Sil</a>
+		<a href="/Yonetici/yoneticiodaguncelle?id=@item.OdaId">Odayı Güncelle</a>
+	}
+	else
+	{
+		<div>Dolu</div>
+		<div>@item.Numara</div>
+		<div>@item.OdaTipiAdi</div>
+	}
+	<a href="/Yonetici/yoneticiodaekle">Oda Ekle</a>
+}
+@{
+}

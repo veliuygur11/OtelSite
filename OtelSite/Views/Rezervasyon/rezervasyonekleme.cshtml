@@ -1,0 +1,53 @@
+﻿@using EntityLayer.Concrate
+@model Rezervasyon
+
+<style>
+	.rezervasyon-form {
+		max-width: 400px;
+		margin: 50px auto;
+		padding: 25px;
+		background-color: #f9f9f9;
+		border-radius: 10px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	}
+
+		.rezervasyon-form .form-control {
+			width: 100%;
+			padding: 10px;
+			margin-bottom: 15px;
+			border: 1px solid #ccc;
+			border-radius: 6px;
+			font-size: 16px;
+			transition: border-color 0.3s ease;
+		}
+
+			.rezervasyon-form .form-control:focus {
+				border-color: #007bff;
+				outline: none;
+			}
+
+		.rezervasyon-form input[type="submit"] {
+			width: 100%;
+			padding: 10px;
+			background-color: #007bff;
+			color: white;
+			border: none;
+			border-radius: 6px;
+			font-size: 16px;
+			cursor: pointer;
+			transition: background-color 0.3s ease;
+		}
+
+			.rezervasyon-form input[type="submit"]:hover {
+				background-color: #0056b3;
+			}
+</style>
+
+<div class="rezervasyon-form">
+	@using (Html.BeginForm("rezervasyonekleme", "Rezervasyon", FormMethod.Post))
+	{
+		@Html.TextBoxFor(m => m.Giris, new { @type = "date", @class = "form-control", @placeholder = "Giriş Tarihi" })
+		@Html.TextBoxFor(m => m.Cıkıs, new { @type = "date", @class = "form-control", @placeholder = "Çıkış Tarihi" })
+		<input type="submit" value="Ekle" />
+	}
+</div>

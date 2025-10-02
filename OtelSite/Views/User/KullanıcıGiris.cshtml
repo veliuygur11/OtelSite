@@ -1,0 +1,54 @@
+﻿@using EntityLayer.Concrate
+@model User
+
+<style>
+	.form-container {
+		max-width: 400px;
+		margin: 40px auto;
+		padding: 20px;
+		background-color: #f9f9f9;
+		border-radius: 10px;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	}
+
+		.form-container input[type="text"] {
+			width: 100%;
+			padding: 10px;
+			margin-bottom: 15px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			font-size: 16px;
+			transition: border 0.3s ease;
+		}
+
+			.form-container input[type="text"]:focus {
+				border-color: #007bff;
+				outline: none;
+			}
+
+		.form-container input[type="submit"] {
+			width: 100%;
+			padding: 10px;
+			background-color: #28a745;
+			color: white;
+			border: none;
+			border-radius: 5px;
+			font-size: 16px;
+			cursor: pointer;
+			transition: background-color 0.3s ease;
+		}
+
+			.form-container input[type="submit"]:hover {
+				background-color: #218838;
+			}
+</style>
+
+<div class="form-container">
+	@using (Html.BeginForm("KullanıcıGiriss", "User", FormMethod.Post))
+	{
+		@Html.TextBoxFor(m => m.Name, new { @placeholder = "Adınız" })
+		@Html.TextBoxFor(m => m.Surname, new { @placeholder = "Soyadınız" })
+		@Html.TextBoxFor(m => m.Tc, new { @placeholder = "TC Kimlik No" })
+		<input type="submit" value="KAYDET" />
+	}
+</div>

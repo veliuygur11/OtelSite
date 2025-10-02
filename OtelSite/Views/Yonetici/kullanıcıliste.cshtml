@@ -1,0 +1,13 @@
+﻿@using EntityLayer.Concrate
+@model List<User>
+@foreach (var item in Model)
+{
+	<div>@item.Name</div>
+	<div>@item.Surname</div>
+	<div>@item.Tc</div>
+	<a href="Yonetici/KullanıcıDuzenle?userid=@item.Userid">Kullanıcı Düzenle</a>
+	<a href="Yonetici/Kullanıcısil?userid=@item.Userid">Kullanıcı Sil</a>
+}
+<br />
+@{
+}

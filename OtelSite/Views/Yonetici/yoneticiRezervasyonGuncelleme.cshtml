@@ -1,0 +1,14 @@
+﻿@using EntityLayer.Concrate
+@model Rezervasyon
+@using (Html.BeginForm("yoneticiRezervasyonGuncelleme", "Rezervasyon", FormMethod.Post))
+{
+	@Html.HiddenFor(m=>m.RezervasyonId)
+	@Html.DropDownListFor(m => m.Odaid, (IEnumerable<SelectListItem>)ViewBag.getoda, "-- Oda Seçin --", new { @class = "form-select" })
+	@Html.DropDownListFor(m => m.User, (IEnumerable<SelectListItem>)ViewBag.getkullanıcı, "-- Oda Seçin --", new { @class = "form-select" })
+	@Html.TextBoxFor(m => m.Giris, new { @type = "date", @class = "form-control" })
+	@Html.TextBoxFor(m => m.Cıkıs, new { @type = "date", @class = "form-control" })
+	<input type="submit" value="Güncelle" />
+}
+
+@{
+}

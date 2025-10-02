@@ -1,0 +1,11 @@
+﻿@using EntityLayer.Concrate
+@model List<Odatipi>
+@foreach (var item in Model)
+{
+	<div>@item.Name</div>
+	<a href="/Yonetici/yoneticiodatipsil?id=@item.OdatipiId">Odatipini Sil</a>
+	<a href="/Yonetici/yoneticiodatipiguncelle?id=@item.OdatipiId">Odatipini Güncelle</a>
+}
+<a href="/Yonetici/yoneticiodatipiekle">Oda Ekle</a>
+@{
+}

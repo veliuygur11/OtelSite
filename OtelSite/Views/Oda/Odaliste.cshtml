@@ -1,0 +1,91 @@
+﻿@using EntityLayer.Concrate
+@model List<OdaViewModel>
+
+<style>
+	.oda-kart {
+		border-radius: 10px;
+		padding: 20px;
+		margin: 15px;
+		color: white;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		width: 250px;
+		display: inline-block;
+		vertical-align: top;
+	}
+
+	.oda-kart:hover {
+		transform: scale(1.05);
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+	}
+
+	.bos-oda {
+		background: linear-gradient(135deg, #28a745, #3ddc84);
+	}
+
+	.dolu-oda {
+		background: linear-gradient(135deg, #007bff, #5bc0de);
+	}
+
+	.oda-numara {
+		font-size: 20px;
+		font-weight: bold;
+		margin-bottom: 10px;
+	}
+
+	.oda-tip {
+		font-style: italic;
+		margin-bottom: 10px;
+	}
+
+	.oda-fiyat {
+		font-size: 18px;
+		margin-bottom: 10px;
+	}
+
+	.oda-sec-btn {
+		background-color: #ffffff;
+		color: #000;
+		padding: 10px 15px;
+		text-decoration: none;
+		border-radius: 5px;
+		font-weight: bold;
+		transition: background-color 0.3s ease;
+		display: inline-block;
+	}
+
+	.oda-sec-btn:hover {
+		background-color: #f0f0f0;
+	}
+</style>
+
+<div>
+	@foreach (var item in Model)
+	{
+		var isBos = item.uygunluk == 1;
+		var odaFiyat = item.OdaTipiAdi switch
+		{
+			"Single Room" => "4000TL",
+			"Double Room" => "8000TL",
+			"Twin Room" => "16000TL",
+			"Family Room" => "32000TL",
+			"VIP SUITE " => "128000TL",
+			_ => "Fiyat Bilinmiyor"
+		};
+
+		<div class="oda-kart @(isBos ? "bos-oda" : "dolu-oda")">
+			<div class="oda-numara">Oda No: @item.Numara</div>
+			<div class="oda-tip">Tip: @item.OdaTipiAdi</div>
+
+			@if (isBos)
+			{
+				<div class="oda-fiyat">Fiyat: @odaFiyat</div>
+				<a href="/Oda/rezervasyonid?id=@item.OdaId" class="oda-sec-btn">Odayı Seç</a>
+			}
+			else
+			{
+				<div class="oda-fiyat">Bu oda şu an dolu</div>
+			}
+		</div>
+	}
+</div>

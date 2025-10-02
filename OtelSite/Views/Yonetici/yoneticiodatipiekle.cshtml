@@ -1,0 +1,9 @@
+﻿@using EntityLayer.Concrate
+@model Odatipi
+@using (Html.BeginForm("yoneticiodatipiekle", "Yonetici", FormMethod.Post))
+{
+	@Html.TextBoxFor(m => m.Name)
+	<input type="submit" value="ekle" />
+}
+@{
+}
